@@ -7,9 +7,11 @@ jest.useFakeTimers()
 
 describe('MyTest', () => {
 	test('A test', () => {
-		//...
+		// ...
+
 		jest.runAllTimers()
-		//...
+
+		// setInterval / setTimeout / etc functions have now completed
 	})
 })
 ```
