@@ -1,0 +1,203 @@
+# Jest cheatsheet
+
+## Dealing with setTimeout/setInterval
+
+```js
+jest.useFakeTimers()
+
+describe('MyTest', () => {
+	test('A test', () => {
+		//...
+		jest.runAllTimers()
+		//...
+	})
+})
+```
+
+## Resetting the mocks for every test
+
+```js
+describe('MyTest', () => {
+	beforeEach(() => {
+		jest.clearAllMocks()
+	})
+})
+```
+
+## Syntax for test.each
+
+```js
+describe('withProtocol', () => {
+	test.each`
+		input  | output
+		${'a'} | ${'b'}
+		${'c'} | ${'d'}
+	`('myFunction("$input") = "$output"', ({ input, output }) => {
+		expect(myFunction(input)).toBe(output)
+	})
+})
+```
+
+## Mocking a method on `document`
+
+```js
+// Mock document.activeElement:
+const origActiveElement = document.activeElement
+const mockEl = {
+	/*...*/
+}
+Object.defineProperty(document, 'activeElement', {
+	value: mockEl,
+	enumerable: true,
+	configurable: true,
+})
+
+// Your test code here...
+
+// Restore overrides:
+Object.defineProperty(document, 'activeElement', {
+	value: origActiveElement,
+})
+```
+
+> Same applies with mocking a method on window, although use `global`: `Object.defineProperty(global, 'method'`)
+
+## Spying on a component method to see how it was called
+
+```js
+const spy = jest.spyOn(MyComponent.prototype, 'someFunction')
+
+// ...
+
+expect(spy).toHaveBeenCalledWith(/* ... */)
+
+// ...
+
+spy.mockRestore() // Important, otherwise other tests will be impacted
+```
+
+## Calling a method on a component with `react-test-renderer`
+
+```js
+const component = renderer.create(<MyComponent />)
+component.getInstance().someMethod()
+```
+
+## Dealing with dates
+
+### Don't care what the value is
+
+```js
+expect(value).toBe(expect.any(Date))
+```
+
+### Force value for Date.now
+
+```js
+const dateSpy = jest.spyOn(Date, 'now').mockReturnValueOnce(1000)
+
+//...
+
+dateSpy.mockRestore()
+```
+
+## Mocking methods on Common.Registry
+
+```js
+import Common from 'src/scripts/common'
+
+describe('MyTest', () => {
+	test('a test', () => {
+		// ...
+
+		jest.spyOn(Common.Registry, 'getItemForType').mockReturnValue({
+			plugins: {
+				decorate: () => [
+					{
+						placeholder: 'Type your label here',
+						anchor: { path: [0, 0], offset: 0 },
+						focus: { path: [0, 0], offset: 0 },
+					},
+				],
+			},
+		})
+
+		// ...
+	})
+})
+```
+
+## Calling a method on a class Component without `react-test-renderer`
+
+```js
+// MyComponent.js:
+default class MyComponent extends React.Component {
+	// ...
+
+	someMethod() {
+		if(this.state.alpha) {
+			this.beta(123)
+			return true
+		}
+
+		return false
+	}
+
+	// ...
+}
+
+// MyComponent.test.js
+describe('MyComponent', () => {
+	test('someMethod calls beta and returns expected values', () => {
+		// ...
+
+		const thisValue = {
+			state: {
+				alpha: true,
+				beta: jest.fn()
+			}
+		}
+
+		expect(MyComponent.prototype.someMethod.bind(thisValue)()).toBe(true)
+		expect(thisValue.state.beta).toHaveBeenCalledWith(123)
+
+		// ... Further tests here
+	})
+})
+
+```
+
+## Finding & testing DOM nodes with `react-test-renderer`
+
+### Testing properties on the node
+
+```js
+const component = renderer.create(<MyComponent />)
+const inputEl = component.root.findByType('input')
+expect(inputEl.props.value).toBe('some-value')
+```
+
+### Simulating DOM events
+
+```js
+const component = renderer.create(<MyComponent />)
+const buttonEl = component.root.findByType('button')
+
+// Instead of simulating a click, like with enzyme,
+// simply call the method that the click would call
+buttonEl.props.onClick()
+```
+
+### Finding a node based on its tag name
+
+```js
+const component = renderer.create(<MyComponent />)
+const inputEl = component.root.findByType('input')
+```
+
+### Finding a node based on its attributes
+
+```js
+const component = renderer.create(<MyComponent />)
+const el = component.root.findByProps({ className: 'expected-class-name' })
+```
