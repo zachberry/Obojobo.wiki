@@ -166,8 +166,17 @@ describe('MyComponent', () => {
 		// ... Further tests here
 	})
 })
-
 ```
+
+## Test that an error was thrown
+
+```js
+expect(() => {
+	someMethod()
+}).toThrow('Some error message')
+```
+
+> And use `.not.toThrow()` to check that an error **wasn't** thrown
 
 ## Finding & testing DOM nodes with `react-test-renderer`
 
