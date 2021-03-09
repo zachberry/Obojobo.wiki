@@ -236,9 +236,12 @@ jest.mock('slate', () => ({
 			cb()
 		},
 		nodes: jest.fn(),
+		// etc...
 	},
 	Transforms: {
 		setNodes: jest.fn(),
+		insertNodes: jest.fn(),
+		// etc...
 	},
 }))
 jest.mock(
