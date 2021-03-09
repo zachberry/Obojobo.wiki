@@ -249,6 +249,23 @@ jest.mock(
 	'obojobo-document-engine/src/scripts/oboeditor/components/node/editor-component',
 	() => (props) => <div>{props.children}</div>
 )
+
+describe('MyComponent Editor Node', () => {
+	test('MyComponent renders as expected', () => {
+		const props = {
+			editor: {},
+			element: {
+				content: { /*...*/ }
+			}
+			/* ... */
+		}
+		const component = renderer.create(<MyComponent {...props} />)
+		const tree = component.toJSON()
+		expect(tree).toMatchSnapshot()
+	})
+
+	// More tests here...
+})
 ```
 
 ## Mocking debounce
