@@ -217,6 +217,8 @@ describe('MyTest', () => {
 
 ## Mocking an Editor component
 
+> You may need to add or remove mocks based on what your component uses
+
 ```js
 import React from 'react'
 import renderer from 'react-test-renderer'
