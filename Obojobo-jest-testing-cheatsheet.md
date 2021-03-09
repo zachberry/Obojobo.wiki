@@ -251,6 +251,10 @@ jest.mock(
 )
 
 describe('MyComponent Editor Node', () => {
+	beforeEach(() => {
+		jest.clearAllMocks()
+	})
+
 	test('MyComponent renders as expected', () => {
 		const props = {
 			editor: {},
