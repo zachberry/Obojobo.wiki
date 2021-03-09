@@ -16,6 +16,23 @@ describe('MyTest', () => {
 })
 ```
 
+## Mocking one part of a library
+
+```js
+// Some file example:
+import { Transforms, Editor, Node } from 'slate'
+
+// Test file (Need to mock Transforms only from the slate package):
+jest.mock('slate', () => ({
+	...jest.requireActual('slate'),
+	Transforms: {
+		insertNodes: jest.fn(),
+		removeNodes: jest.fn(),
+		wrapNodes: jest.fn()
+	}
+}))
+```
+
 ## Resetting the mocks for every test
 
 ```js
