@@ -1,4 +1,4 @@
-# Jest cheatsheet
+# Jest Cheats
 
 ## Dealing with setTimeout/setInterval
 
@@ -103,32 +103,6 @@ const dateSpy = jest.spyOn(Date, 'now').mockReturnValueOnce(1000)
 dateSpy.mockRestore()
 ```
 
-## Mocking methods on Common.Registry
-
-```js
-import Common from 'src/scripts/common'
-
-describe('MyTest', () => {
-	test('a test', () => {
-		// ...
-
-		jest.spyOn(Common.Registry, 'getItemForType').mockReturnValue({
-			plugins: {
-				decorate: () => [
-					{
-						placeholder: 'Type your label here',
-						anchor: { path: [0, 0], offset: 0 },
-						focus: { path: [0, 0], offset: 0 },
-					},
-				],
-			},
-		})
-
-		// ...
-	})
-})
-```
-
 ## Calling a method on a class Component without `react-test-renderer`
 
 ```js
@@ -178,46 +152,6 @@ expect(() => {
 
 > And use `.not.toThrow()` to check that an error **wasn't** thrown
 
-## Mocking an Editor component
-
-```js
-import React from 'react'
-import renderer from 'react-test-renderer'
-import { ReactEditor } from 'slate-react'
-import { Editor, Transforms } from 'slate'
-
-import MyComponent from './editor-component'
-
-jest.mock('slate-react', () => ({
-	ReactEditor: { findPath: jest.fn().mockReturnValue('mock-path') }
-}))
-jest.mock('slate', () => ({
-	Editor: {
-		withoutNormalizing: (editor, cb) => {
-			cb()
-		},
-		nodes: jest.fn()
-	},
-	Transforms: {
-		setNodes: jest.fn()
-	}
-}))
-jest.mock(
-	'obojobo-document-engine/src/scripts/oboeditor/components/node/with-slate-wrapper',
-	() => item => item
-)
-jest.mock(
-	'obojobo-document-engine/src/scripts/oboeditor/components/node/editor-component',
-	() => props => <div>{props.children}</div>
-)
-```
-
-## Mocking debounce
-
-```js
-jest.mock('obojobo-document-engine/src/scripts/common/util/debounce', () => (ms, fn) => fn)
-```
-
 ## Finding & testing DOM nodes with `react-test-renderer`
 
 ### Testing properties on the node
@@ -251,4 +185,72 @@ const inputEl = component.root.findByType('input')
 ```js
 const component = renderer.create(<MyComponent />)
 const el = component.root.findByProps({ className: 'expected-class-name' })
+```
+
+# Obojobo specific cheats
+
+## Mocking methods on Common.Registry
+
+```js
+import Common from 'src/scripts/common'
+
+describe('MyTest', () => {
+	test('a test', () => {
+		// ...
+
+		jest.spyOn(Common.Registry, 'getItemForType').mockReturnValue({
+			plugins: {
+				decorate: () => [
+					{
+						placeholder: 'Type your label here',
+						anchor: { path: [0, 0], offset: 0 },
+						focus: { path: [0, 0], offset: 0 },
+					},
+				],
+			},
+		})
+
+		// ...
+	})
+})
+```
+
+## Mocking an Editor component
+
+```js
+import React from 'react'
+import renderer from 'react-test-renderer'
+import { ReactEditor } from 'slate-react'
+import { Editor, Transforms } from 'slate'
+
+import MyComponent from './editor-component'
+
+jest.mock('slate-react', () => ({
+	ReactEditor: { findPath: jest.fn().mockReturnValue('mock-path') },
+}))
+jest.mock('slate', () => ({
+	Editor: {
+		withoutNormalizing: (editor, cb) => {
+			cb()
+		},
+		nodes: jest.fn(),
+	},
+	Transforms: {
+		setNodes: jest.fn(),
+	},
+}))
+jest.mock(
+	'obojobo-document-engine/src/scripts/oboeditor/components/node/with-slate-wrapper',
+	() => (item) => item
+)
+jest.mock(
+	'obojobo-document-engine/src/scripts/oboeditor/components/node/editor-component',
+	() => (props) => <div>{props.children}</div>
+)
+```
+
+## Mocking debounce
+
+```js
+jest.mock('obojobo-document-engine/src/scripts/common/util/debounce', () => (ms, fn) => fn)
 ```
