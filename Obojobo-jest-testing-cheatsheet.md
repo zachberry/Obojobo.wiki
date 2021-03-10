@@ -297,3 +297,9 @@ describe('MyComponent Editor Node', () => {
 ```js
 jest.mock('obojobo-document-engine/src/scripts/common/util/debounce', () => (ms, fn) => fn)
 ```
+
+## Mocking shuffle
+
+```js
+jest.mock('obojobo-document-engine/src/scripts/common/util/shuffle', () => a => a)
+```
