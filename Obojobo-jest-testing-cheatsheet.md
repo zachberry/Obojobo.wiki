@@ -18,6 +18,8 @@ describe('MyTest', () => {
 
 ## Mocking one part of a library
 
+### Slate example
+
 ```js
 // Some file example:
 import { Transforms, Editor, Node } from 'slate'
@@ -29,6 +31,20 @@ jest.mock('slate', () => ({
 		insertNodes: jest.fn(),
 		removeNodes: jest.fn(),
 		wrapNodes: jest.fn()
+	}
+}))
+```
+
+## Obojobo package example
+
+```js
+jest.mock('obojobo-document-engine/src/scripts/viewer', () => ({
+	...jest.requireActual('obojobo-document-engine/src/scripts/viewer').default,
+	util: {
+		...jest.requireActual('obojobo-document-engine/src/scripts/viewer').default.util,
+		NavUtil: {
+			getNavLabelForModel: () => 'mock-nav-label'
+		}
 	}
 }))
 ```
