@@ -35,7 +35,7 @@ jest.mock('slate', () => ({
 }))
 ```
 
-## Obojobo package example
+### Obojobo package example
 
 ```js
 jest.mock('obojobo-document-engine/src/scripts/viewer', () => ({
