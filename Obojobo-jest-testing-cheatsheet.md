@@ -57,6 +57,21 @@ describe('withProtocol', () => {
 })
 ```
 
+## Syntax for a component snapshot test
+
+```js
+import renderer from 'react-test-renderer'
+
+describe('MyComponent', () => {
+	test('MyComponent renders as expected', () => {
+		const props = { /* ... */ }
+		const component = renderer.create(<MyComponent {...props} />)
+		const tree = component.toJSON()
+		expect(tree).toMatchSnapshot()
+	})
+})
+```
+
 ## Mocking a method on `document`
 
 ```js
