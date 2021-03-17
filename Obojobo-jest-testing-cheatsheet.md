@@ -118,6 +118,8 @@ Object.defineProperty(document, 'activeElement', {
 import mockConsole from 'jest-mock-console'
 
 describe('SomeTest', () => {
+	let restoreConsole
+
 	beforeEach(() => {
 		restoreConsole = mockConsole('error')
 	})
