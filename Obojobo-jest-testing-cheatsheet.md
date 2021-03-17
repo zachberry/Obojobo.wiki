@@ -112,6 +112,28 @@ Object.defineProperty(document, 'activeElement', {
 
 > Same applies with mocking a method on window, although use `global`: `Object.defineProperty(global, 'method'`)
 
+## Mocking console
+
+```js
+import mockConsole from 'jest-mock-console'
+
+describe('SomeTest', () => {
+	beforeEach(() => {
+		restoreConsole = mockConsole('error')
+	})
+
+	afterEach(() => {
+		restoreConsole()
+	})
+
+	test('console test', () => {
+		// Some testing code here...
+
+		expect(console.error).toHaveBeenCalled()
+	})
+})
+```
+
 ## Spying on a component method to see how it was called
 
 ```js
