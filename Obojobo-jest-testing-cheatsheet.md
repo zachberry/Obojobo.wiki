@@ -150,13 +150,6 @@ expect(spy).toHaveBeenCalledWith(/* ... */)
 spy.mockRestore() // Important, otherwise other tests will be impacted
 ```
 
-## Calling a method on a component with `react-test-renderer`
-
-```js
-const component = renderer.create(<MyComponent />)
-component.getInstance().someMethod()
-```
-
 ## Dealing with dates
 
 ### Don't care what the value is
@@ -224,6 +217,20 @@ expect(() => {
 
 > And use `.not.toThrow()` to check that an error **wasn't** thrown
 
+## Calling a method on a component with `react-test-renderer`
+
+```js
+const component = renderer.create(<MyComponent />)
+component.getInstance().someMethod()
+```
+
+## Calling a method on a component with `enzyme`
+
+```js
+const component = mount(<MyComponent />)
+component.instance().someMethod()
+```
+
 ## Finding & testing DOM nodes with `react-test-renderer`
 
 ### Testing properties on the node
@@ -258,6 +265,39 @@ const inputEl = component.root.findByType('input')
 const component = renderer.create(<MyComponent />)
 const el = component.root.findByProps({ className: 'expected-class-name' })
 ```
+
+## Finding & testing DOM nodes with `enzyme`
+
+### Testing properties on the node
+
+```js
+const component = mount(<MyComponent />)
+const inputEl = component.find('input').at(0)
+expect(inputEl.props().value).toBe('some-value')
+```
+
+### Simulating DOM events
+
+```js
+const component = mount(<MyComponent />)
+const buttonEl = component.find('button').at(0)
+buttonEl.simulate('click')
+```
+
+### Finding a node based on its tag name
+
+```js
+const component = mount(<MyComponent />)
+const inputEl = component.find('input').at(0)
+```
+
+### Finding a node based on its attributes
+
+```js
+const component = mount(<MyComponent />)
+const inputEl = component.find('.expected-class-name').at(0)
+```
+
 
 # Obojobo specific cheats
 
