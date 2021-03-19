@@ -30,8 +30,8 @@ jest.mock('slate', () => ({
 	Transforms: {
 		insertNodes: jest.fn(),
 		removeNodes: jest.fn(),
-		wrapNodes: jest.fn()
-	}
+		wrapNodes: jest.fn(),
+	},
 }))
 ```
 
@@ -43,9 +43,9 @@ jest.mock('obojobo-document-engine/src/scripts/viewer', () => ({
 	util: {
 		...jest.requireActual('obojobo-document-engine/src/scripts/viewer').default.util,
 		NavUtil: {
-			getNavLabelForModel: () => 'mock-nav-label'
-		}
-	}
+			getNavLabelForModel: () => 'mock-nav-label',
+		},
+	},
 }))
 ```
 
@@ -80,7 +80,9 @@ import renderer from 'react-test-renderer'
 
 describe('MyComponent', () => {
 	test('MyComponent renders as expected', () => {
-		const props = { /* ... */ }
+		const props = {
+			/* ... */
+		}
 		const component = renderer.create(<MyComponent {...props} />)
 		const tree = component.toJSON()
 		expect(tree).toMatchSnapshot()
@@ -168,6 +170,58 @@ const dateSpy = jest.spyOn(Date, 'now').mockReturnValueOnce(1000)
 dateSpy.mockRestore()
 ```
 
+## Test that an error was thrown
+
+```js
+expect(() => {
+	someMethod()
+}).toThrow('Some error message')
+```
+
+> And use `.not.toThrow()` to check that an error **wasn't** thrown
+
+# `react-test-renderer` Cheats
+
+## Calling a method on a component with `react-test-renderer`
+
+```js
+const component = renderer.create(<MyComponent />)
+component.getInstance().someMethod()
+```
+
+## Finding a node based on its tag name
+
+```js
+const component = renderer.create(<MyComponent />)
+const inputEl = component.root.findByType('input')
+```
+
+## Finding a node based on its attributes
+
+```js
+const component = renderer.create(<MyComponent />)
+const el = component.root.findByProps({ className: 'expected-class-name' })
+```
+
+## Testing properties on the node
+
+```js
+const component = renderer.create(<MyComponent />)
+const inputEl = component.root.findByType('input')
+expect(inputEl.props.value).toBe('some-value')
+```
+
+## Simulating DOM events
+
+```js
+const component = renderer.create(<MyComponent />)
+const buttonEl = component.root.findByType('button')
+
+// Instead of simulating a click, like with enzyme,
+// simply call the method that the click would call
+buttonEl.props.onClick()
+```
+
 ## Calling a method on a class Component without `react-test-renderer`
 
 ```js
@@ -207,22 +261,7 @@ describe('MyComponent', () => {
 })
 ```
 
-## Test that an error was thrown
-
-```js
-expect(() => {
-	someMethod()
-}).toThrow('Some error message')
-```
-
-> And use `.not.toThrow()` to check that an error **wasn't** thrown
-
-## Calling a method on a component with `react-test-renderer`
-
-```js
-const component = renderer.create(<MyComponent />)
-component.getInstance().someMethod()
-```
+# `enzyme` Cheats
 
 ## Calling a method on a component with `enzyme`
 
@@ -231,44 +270,21 @@ const component = mount(<MyComponent />)
 component.instance().someMethod()
 ```
 
-## Finding & testing DOM nodes with `react-test-renderer`
-
-### Testing properties on the node
+## Finding a node based on its tag name
 
 ```js
-const component = renderer.create(<MyComponent />)
-const inputEl = component.root.findByType('input')
-expect(inputEl.props.value).toBe('some-value')
+const component = mount(<MyComponent />)
+const inputEl = component.find('input').at(0)
 ```
 
-### Simulating DOM events
+## Finding a node based on its attributes
 
 ```js
-const component = renderer.create(<MyComponent />)
-const buttonEl = component.root.findByType('button')
-
-// Instead of simulating a click, like with enzyme,
-// simply call the method that the click would call
-buttonEl.props.onClick()
+const component = mount(<MyComponent />)
+const inputEl = component.find('.expected-class-name').at(0)
 ```
 
-### Finding a node based on its tag name
-
-```js
-const component = renderer.create(<MyComponent />)
-const inputEl = component.root.findByType('input')
-```
-
-### Finding a node based on its attributes
-
-```js
-const component = renderer.create(<MyComponent />)
-const el = component.root.findByProps({ className: 'expected-class-name' })
-```
-
-## Finding & testing DOM nodes with `enzyme`
-
-### Testing properties on the node
+## Testing properties on the node
 
 ```js
 const component = mount(<MyComponent />)
@@ -276,28 +292,13 @@ const inputEl = component.find('input').at(0)
 expect(inputEl.props().value).toBe('some-value')
 ```
 
-### Simulating DOM events
+## Simulating DOM events
 
 ```js
 const component = mount(<MyComponent />)
 const buttonEl = component.find('button').at(0)
 buttonEl.simulate('click')
 ```
-
-### Finding a node based on its tag name
-
-```js
-const component = mount(<MyComponent />)
-const inputEl = component.find('input').at(0)
-```
-
-### Finding a node based on its attributes
-
-```js
-const component = mount(<MyComponent />)
-const inputEl = component.find('.expected-class-name').at(0)
-```
-
 
 # Obojobo specific cheats
 
@@ -374,8 +375,10 @@ describe('MyComponent Editor Node', () => {
 		const props = {
 			editor: {},
 			element: {
-				content: { /*...*/ }
-			}
+				content: {
+					/*...*/
+				},
+			},
 			/* ... */
 		}
 		const component = renderer.create(<MyComponent {...props} />)
@@ -396,5 +399,5 @@ jest.mock('obojobo-document-engine/src/scripts/common/util/debounce', () => (ms,
 ## Mocking shuffle
 
 ```js
-jest.mock('obojobo-document-engine/src/scripts/common/util/shuffle', () => a => a)
+jest.mock('obojobo-document-engine/src/scripts/common/util/shuffle', () => (a) => a)
 ```
