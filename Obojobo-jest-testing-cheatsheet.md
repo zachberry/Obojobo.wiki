@@ -180,6 +180,20 @@ expect(() => {
 
 > And use `.not.toThrow()` to check that an error **wasn't** thrown
 
+## Test that an error was thrown in an async function
+
+```js
+test('some test', async () => {
+	try {
+		await SomeMethod()
+	} catch(e) {
+		expect(e).toEqual(Error('someErrorMessage')
+	}
+
+	expect.assertions(1)
+})
+```
+
 # `react-test-renderer` Cheats
 
 ## Calling a method on a component with `react-test-renderer`
