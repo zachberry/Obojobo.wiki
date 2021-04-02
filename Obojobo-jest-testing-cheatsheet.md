@@ -210,6 +210,13 @@ const component = renderer.create(<MyComponent />)
 const inputEl = component.root.findByType('input')
 ```
 
+> Example for finding more than one:
+
+```js
+const component = renderer.create(<MyComponent />)
+const el = component.root.findAllByType('input')[0]
+```
+
 ## Finding a node based on its attributes
 
 ```js
