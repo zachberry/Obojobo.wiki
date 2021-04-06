@@ -160,6 +160,17 @@ spy.mockRestore() // Important, otherwise other tests will be impacted
 expect(value).toBe(expect.any(Date))
 ```
 
+### Override all dates
+
+```js
+jest.useFakeTimers('modern')
+jest.setSystemTime(new Date(2020, 0, 1))
+
+// ...
+
+jest.useRealTimers()
+```
+
 ### Force value for Date.now
 
 ```js
