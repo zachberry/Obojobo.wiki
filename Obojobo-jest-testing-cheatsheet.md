@@ -295,6 +295,13 @@ describe('MyComponent', () => {
 
 # `enzyme` Cheats
 
+## Setting component state
+
+```js
+const component = mount(<MyComponent />)
+component.setState({ someProperty:'someValue' })
+```
+
 ## Calling a method on a component with `enzyme`
 
 ```js
