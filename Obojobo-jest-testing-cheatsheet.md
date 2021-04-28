@@ -228,11 +228,18 @@ const component = renderer.create(<MyComponent />)
 const el = component.root.findAllByType('input')[0]
 ```
 
-## Finding a node based on its attributes
+## Finding a node based on its attributes (where there's only one match)
 
 ```js
 const component = renderer.create(<MyComponent />)
 const el = component.root.findByProps({ className: 'expected-class-name' })
+```
+
+## Finding a node based on its attributes (where there's several matches)
+
+```js
+const component = renderer.create(<MyComponent />)
+const el = component.root.findAllByProps({ className: 'expected-class-name' })[0]
 ```
 
 ## Testing properties on the node
