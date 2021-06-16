@@ -280,6 +280,28 @@ default class MyComponent extends React.Component {
 	// ...
 }
 
+## Testing the props set on a mocked component
+
+```js
+// <SomeComponent> contains <MockedComponent>, which you want to ensure was given specific props
+
+jest.mock('mocked-component', () => ({
+	default: props => (
+		<div {...props} className="mocked-component">
+			mocked-component
+		</div>
+	)
+}))
+
+describe('SomeComponent', () => {
+	test('Example test', () => {
+		const component = renderer.create(<SomeComponent title="123" />)
+
+		expect(component.root.findByProps({ className: 'mocked-component' }).props.title).toBe("123")
+	})
+})
+```
+
 // MyComponent.test.js
 describe('MyComponent', () => {
 	test('someMethod calls beta and returns expected values', () => {
