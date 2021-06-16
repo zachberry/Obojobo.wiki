@@ -279,6 +279,7 @@ default class MyComponent extends React.Component {
 
 	// ...
 }
+```
 
 ## Testing the props set on a mocked component
 
