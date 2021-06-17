@@ -214,6 +214,13 @@ const component = renderer.create(<MyComponent />)
 component.getInstance().someMethod()
 ```
 
+## Finding a component
+
+```js
+const component = renderer.create(<MyComponent />)
+const inputEl = component.root.findByType(MyButtonComponent)
+```
+
 ## Finding a node based on its tag name
 
 ```js
