@@ -16,6 +16,16 @@ describe('MyTest', () => {
 })
 ```
 
+## Mocking Math.Random
+
+```js
+const spy = jest.spyOn(Math, 'random').mockReturnValue(0)
+
+// ...
+
+spy.mockRestore()
+```
+
 ## Mocking one part of a library
 
 ### Slate example
@@ -479,14 +489,4 @@ jest.mock('obojobo-document-engine/src/scripts/common/util/debounce', () => (ms,
 
 ```js
 jest.mock('obojobo-document-engine/src/scripts/common/util/shuffle', () => (a) => a)
-```
-
-## Mocking Math.Random
-
-```js
-const spy = jest.spyOn(Math, 'random').mockReturnValue(0)
-
-// ...
-
-spy.mockRestore()
 ```
