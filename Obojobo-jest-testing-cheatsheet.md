@@ -62,7 +62,7 @@ describe('MyTest', () => {
 ## Syntax for test.each
 
 ```js
-describe('withProtocol', () => {
+describe('myFunction', () => {
 	test.each`
 		input  | output
 		${'a'} | ${'b'}
